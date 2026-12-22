@@ -1,0 +1,63 @@
+data;produto;categoria;quantidade;preco_unitario
+2026-03-24;"Monitor 24""";Informática;12;899.00
+2026-03-18;" Monitor 24"" ";Informática;8;899.00
+2026-03-17;Caneta esferográfica (cx 50);Papelaria;4;89,90
+2026-03-14;CADEIRA DE ESCRITÓRIO;Móveis;8;749,00
+2026-03-11;Caneta esferográfica (cx 50);Papelaria;3;89,90
+2026-03-01;Grampeador;Papelaria;4;28.50
+2026-03-13;Papel A4 (resma);Papelaria;4;32.90
+2026-03-05;Grampeador;Papelaria;6;28.50
+2026-03-09;Teclado USB;Informática;2;99.90
+2026-03-28;Mesa 120cm;Móveis;5;549,00
+2026-03-25;Mesa 120cm;Móveis;12;549.00
+2026-03-13;Caderno pautado;Papelaria;2;24.90
+2026-03-08;Impressora jato de tinta;Informática;8;649,00
+2026-03-23;Caneta esferográfica (cx 50);Papelaria;12;89.90
+2026-03-01;Papel A4 (resma);Papelaria;1;32.90
+2026-03-21;"Monitor 24""";Informática;3;899.00
+2026-03-03;Caneta esferográfica (cx 50);Papelaria;2;89,90
+2026-03-26;" Monitor 24"" ";Informática;4;899,00
+2026-03-11;Impressora jato de tinta;Informática;5;649.00
+2026-03-08;TECLADO USB;Informática;9;99.90
+2026-03-01;"Monitor 24""";Informática;1;899.00
+2026-03-08;Caneta esferográfica (cx 50);Papelaria;5;89,90
+2026-03-11;Caderno pautado;Papelaria;12;24,90
+2026-03-24; Caderno pautado ;Papelaria;5;24.90
+2026-03-25;Teclado USB;Informática;5;99,90
+2026-03-20;"Monitor 24""";Informática;2;899,00
+2026-03-02; Mesa 120cm ;Móveis;11;549,00
+2026-03-20;TECLADO USB;Informática;1;99,90
+2026-03-13;Caderno pautado;Papelaria;3;24,90
+2026-03-06;Caneta esferográfica (cx 50);Papelaria;2;89.90
+2026-03-10;Impressora jato de tinta;Informática;1;649,00
+2026-03-06;CADEIRA DE ESCRITÓRIO;Móveis;8;749,00
+2026-03-14; Caneta esferográfica (cx 50) ;Papelaria;6;89.90
+2026-03-12;Teclado USB;Informática;7;99.90
+2026-03-23;Caneta esferográfica (cx 50);Papelaria;1;89.90
+2026-03-12;Teclado USB;Informática;6;99.90
+2026-03-25;Teclado USB;Informática;11;99.90
+2026-03-07;Caderno pautado;Papelaria;5;24,90
+2026-03-20;"MONITOR 24""";Informática;6;899.00
+2026-03-10;CADEIRA DE ESCRITÓRIO;Móveis;5;749.00
+2026-03-27;Caneta esferográfica (cx 50);Papelaria;1;89.90
+2026-03-14; Mesa 120cm ;Móveis;5;549.00
+2026-03-10;Caderno pautado;Papelaria;12;24.90
+2026-03-15;Cadeira de escritório;Móveis;6;749,00
+2026-03-25;Teclado USB;Informática;7;99.90
+2026-03-18;Impressora jato de tinta;Informática;9;649.00
+2026-03-20;CANETA ESFEROGRÁFICA (CX 50);Papelaria;5;89,90
+2026-03-15; Impressora jato de tinta ;Informática;12;649.00
+2026-03-18;Teclado USB;Informática;12;99,90
+2026-03-09;"Monitor 24""";Informática;5;899.00
+2026-03-08;Teclado USB;Informática;8;99,90
+2026-03-11;GRAMPEADOR;Papelaria;4;28,50
+2026-03-17;Teclado USB;Informática;9;99.90
+2026-03-01;Caderno pautado;Papelaria;2;24.90
+2026-03-10; Cadeira de escritório ;Móveis;1;749.00
+2026-03-03;Grampeador;Papelaria;4;28.50
+2026-03-01;"MONITOR 24""";Informática;11;899.00
+2026-03-07;GRAMPEADOR;Papelaria;6;28,50
+2026-03-09;CADERNO PAUTADO;Papelaria;4;24.90
+2026-03-27;Teclado USB;Informática;1;99,90
+2026-03-14;CADEIRA DE ESCRITÓRIO;Móveis;8;749,00
+2026-03-15;Caderno pautado;Papelaria;;24.90
