@@ -1,55 +1,40 @@
-# Automação em Python — consolidação de vendas para Excel
+# Juntar planilha de vendas na mão nunca mais
 
-Projeto de portfólio que automatiza uma rotina clássica de operações/administrativo: todo mês chegam arquivos de vendas exportados de sistemas diferentes e alguém precisa juntar tudo, limpar e montar o relatório. Na mão, isso consome tempo e gera erro; aqui, um script faz em segundos — e registra o que descartou.
+Quem já trabalhou com operação conhece a cena: chega o fechamento do mês, cada arquivo vem de um sistema, um com preço `24,90`, outro com `24.90`, nome do produto em CAIXA ALTA num, com espaço sobrando no outro, linha duplicada no meio e uma quantidade faltando bem na linha que ninguém viu.
 
-> Dados 100% sintéticos (loja fictícia de papelaria/informática/móveis, jan–mar/2026).
+Eu já fiz esse tipo de consolidação na mão e já errei nela. Este script é a versão que eu queria ter tido: ele lê os CSVs mensais, limpa a sujeira conhecida, monta o relatório em Excel e — a parte que eu considero mais importante — **registra tudo que descartou e por quê**. Automação que some com linha sem explicar é só um erro mais rápido.
 
-## A sujeira que o script trata
+## Como ele trata cada sujeira
 
-Os CSVs de exemplo em [`dados_entrada/`](dados_entrada) vêm com os problemas típicos de exportação real:
+| Problema | Tratamento |
+|---|---|
+| `"  MOUSE SEM FIO "` | normaliza espaços e caixa, preservando siglas (USB, A4) |
+| `24,90` e `1.234,56` | `parse_preco` aceita vírgula, ponto e separador de milhar |
+| linha duplicada exata | descarta e registra na aba Descartadas |
+| quantidade vazia | descarta e registra — não inventa número |
 
-- nomes com **espaços sobrando** e em **CAIXA ALTA** (`"  MOUSE SEM FIO "`)
-- preço com **vírgula decimal** (`24,90`) misturado com ponto (`24.90`)
-- **linhas duplicadas** exatas
-- linha com **quantidade faltando**
+Nos dados de exemplo (loja fictícia, jan–mar/2026): **180 vendas consolidadas, 6 linhas descartadas com motivo, receita de R$ 409.353,10**.
 
-## O que ele gera
+## O relatório
 
-`saida/relatorio_vendas.xlsx` (gerado ao rodar o script), com três abas:
+`saida/relatorio_vendas.xlsx` com três abas: vendas consolidadas (com filtro e cabeçalho fixo), resumo por mês × categoria com total geral, e a aba de descartadas para auditoria.
 
-1. **Vendas consolidadas** — 180 vendas limpas e padronizadas, com filtro, cabeçalho fixo e valores em R$
-2. **Resumo mensal** — itens e receita por mês × categoria, com total geral (R$ 409.353,10 no exemplo)
-3. **Descartadas** — auditoria: arquivo, linha e motivo de cada uma das 6 linhas descartadas, para nada sumir sem explicação
-
-## Como rodar
+## Rodando
 
 ```bash
 pip install -r requirements.txt
 python consolidar_vendas.py
+python teste_consolidar.py   # 7 verificações das partes que mais quebram
 ```
 
-Saída no terminal:
+Para usar com dados de verdade, é só trocar os arquivos de `dados_entrada/` mantendo as colunas `data;produto;categoria;quantidade;preco_unitario`.
 
-```
-180 vendas consolidadas | 6 linhas descartadas | receita total R$ 409,353.10
-```
+## Limitações honestas
 
-Para usar com dados reais, basta trocar os CSVs de `dados_entrada/` mantendo as colunas `data;produto;categoria;quantidade;preco_unitario`.
+- Duplicidade é detectada pela linha inteira igual; se o mesmo lançamento vier com preço digitado diferente, ele passa
+- Produto com nome realmente diferente entre sistemas ("Mouse s/ fio" × "Mouse sem fio") não é unificado — isso pediria uma tabela de equivalência, que é o próximo passo natural
+- Não valida se a data existe (31/02 passaria); nos arquivos que eu recebia, data vinha do sistema e era confiável
 
-## Estrutura
+---
 
-```
-consolidar_vendas.py   -- leitura, limpeza, deduplicação e geração do relatório
-dados_entrada/         -- CSVs mensais de exemplo (com sujeira proposital)
-saida/                 -- relatório Excel gerado
-requirements.txt       -- openpyxl
-```
-
-## Tecnologias
-
-Python 3, openpyxl, CSV.
-
-## Autor
-
-João Victor Rolim Fernandes — Dev e Analista de Processos e Dados, ADS em curso (UNIFAP), Juazeiro do Norte/CE.
-[LinkedIn](https://www.linkedin.com/in/jo%C3%A3o-victor-devfrontend/) · [GitHub](https://github.com/Jubit0)
+João Victor Rolim Fernandes · Juazeiro do Norte/CE · [LinkedIn](https://www.linkedin.com/in/jo%C3%A3o-victor-devfrontend/)
