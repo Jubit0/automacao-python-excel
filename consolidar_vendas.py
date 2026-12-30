@@ -24,6 +24,7 @@ from openpyxl.utils import get_column_letter
 
 ENTRADA = os.path.join(os.path.dirname(__file__), "dados_entrada")
 SAIDA = os.path.join(os.path.dirname(__file__), "saida", "relatorio_vendas.xlsx")
+EQUIVALENCIAS = os.path.join(os.path.dirname(__file__), "equivalencias.csv")
 
 AZUL = "1F3864"
 CINZA = "D9E2F3"
@@ -44,8 +45,36 @@ def normalizar_nome(texto):
     return nome.replace("usb", "USB").replace("a4", "A4")
 
 
+def carregar_equivalencias(caminho=EQUIVALENCIAS):
+    """Lê a tabela de equivalência de nomes de produto.
+
+    Quem decide que "Mouse s/ fio" é o mesmo produto que "Mouse sem fio"
+    é uma pessoa, escrevendo a linha em equivalencias.csv. O script não
+    adivinha por semelhança: "Mouse com fio" é parecido com "Mouse sem
+    fio" e é outro produto. Sem o arquivo, nenhuma equivalência é
+    aplicada e o resto funciona igual.
+    """
+    tabela = {}
+    if not os.path.exists(caminho):
+        return tabela
+    with open(caminho, newline="", encoding="utf-8") as f:
+        for linha in csv.DictReader(f, delimiter=";"):
+            variante = (linha.get("nome_no_arquivo") or "").strip()
+            padrao = (linha.get("nome_padrao") or "").strip()
+            if variante and padrao:
+                tabela[normalizar_nome(variante)] = normalizar_nome(padrao)
+    return tabela
+
+
+def aplicar_equivalencia(nome, tabela):
+    """Troca o nome já normalizado pelo padrão da tabela, se houver."""
+    return tabela.get(nome, nome)
+
+
 def carregar():
+    equivalencias = carregar_equivalencias()
     vendas, descartadas, vistos = [], [], set()
+    unificadas = 0
     for caminho in sorted(glob.glob(os.path.join(ENTRADA, "*.csv"))):
         arquivo = os.path.basename(caminho)
         with open(caminho, newline="", encoding="utf-8") as f:
@@ -61,16 +90,20 @@ def carregar():
                 except (TypeError, ValueError):
                     descartadas.append((arquivo, numero, "quantidade ou preço inválido"))
                     continue
+                nome_normalizado = normalizar_nome(linha["produto"])
+                produto = aplicar_equivalencia(nome_normalizado, equivalencias)
+                if produto != nome_normalizado:
+                    unificadas += 1
                 vendas.append({
                     "data": linha["data"].strip(),
                     "mes": linha["data"].strip()[:7],
-                    "produto": normalizar_nome(linha["produto"]),
+                    "produto": produto,
                     "categoria": normalizar_nome(linha["categoria"]),
                     "quantidade": quantidade,
                     "preco": preco,
                     "total": round(quantidade * preco, 2),
                 })
-    return vendas, descartadas
+    return vendas, descartadas, unificadas
 
 
 def cabecalho(ws, colunas):
@@ -134,8 +167,9 @@ def gerar_relatorio(vendas, descartadas):
 
 
 if __name__ == "__main__":
-    vendas, descartadas = carregar()
+    vendas, descartadas, unificadas = carregar()
     total = gerar_relatorio(vendas, descartadas)
     print(f"{len(vendas)} vendas consolidadas | {len(descartadas)} linhas descartadas "
+          f"| {unificadas} nomes unificados pela tabela de equivalência "
           f"| receita total R$ {total:,.2f}")
     print(f"Relatório gerado em {SAIDA}")

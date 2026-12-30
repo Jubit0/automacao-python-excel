@@ -1,5 +1,5 @@
 data;produto;categoria;quantidade;preco_unitario
-2026-03-24;"Monitor 24""";Informática;12;899.00
+2026-03-24;Monitor 24 pol;Informática;12;899.00
 2026-03-18;" Monitor 24"" ";Informática;8;899.00
 2026-03-17;Caneta esferográfica (cx 50);Papelaria;4;89,90
 2026-03-14;CADEIRA DE ESCRITÓRIO;Móveis;8;749,00
@@ -42,7 +42,7 @@ data;produto;categoria;quantidade;preco_unitario
 2026-03-27;Caneta esferográfica (cx 50);Papelaria;1;89.90
 2026-03-14; Mesa 120cm ;Móveis;5;549.00
 2026-03-10;Caderno pautado;Papelaria;12;24.90
-2026-03-15;Cadeira de escritório;Móveis;6;749,00
+2026-03-15;Cadeira escritório;Móveis;6;749,00
 2026-03-25;Teclado USB;Informática;7;99.90
 2026-03-18;Impressora jato de tinta;Informática;9;649.00
 2026-03-20;CANETA ESFEROGRÁFICA (CX 50);Papelaria;5;89,90
